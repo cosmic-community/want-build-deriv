@@ -23,7 +23,7 @@ const ASSETS_BY_PLAN: Record<PlanTier, string[]> = {
 }
 
 export default function RiskControls({ risk, onChange, plan, disabled }: RiskControlsProps) {
-  const assets = ASSETS_BY_PLAN[plan]
+  const assets = ASSETS_BY_PLAN[plan] ?? []
   const isElite = plan === 'elite'
   const isPaid = plan !== 'starter'
 
