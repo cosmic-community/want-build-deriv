@@ -15,6 +15,7 @@ export interface CosmicObject {
   status?: string
   thumbnail?: string
   type?: string
+  metadata?: Record<string, unknown>
 }
 
 // ===== Trading Bots =====
@@ -66,6 +67,27 @@ export interface PricingPlanMetadata {
 
 export interface PricingPlan extends CosmicObject {
   metadata?: PricingPlanMetadata
+}
+
+// ===== Cosmic API response =====
+export interface CosmicResponse<T> {
+  objects: T[]
+  total: number
+  limit: number
+  skip: number
+}
+
+// ===== Type guards =====
+export function isTradingBot(obj: CosmicObject): obj is TradingBot {
+  return obj.type === 'trading-bots'
+}
+
+export function isTradeSignal(obj: CosmicObject): obj is TradeSignal {
+  return obj.type === 'trade-signals'
+}
+
+export function isPricingPlan(obj: CosmicObject): obj is PricingPlan {
+  return obj.type === 'pricing-plans'
 }
 
 // ===== Auth & Subscription =====
@@ -133,3 +155,9 @@ export interface ToastMessage {
   type: 'success' | 'error' | 'info'
   message: string
 }
+
+// ===== Shared primitive aliases =====
+export type MarketType = string
+export type RiskLevel = string
+export type Direction = string
+export type SignalStatus = string

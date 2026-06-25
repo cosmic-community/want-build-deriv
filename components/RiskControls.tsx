@@ -23,7 +23,9 @@ const ASSETS_BY_PLAN: Record<PlanTier, string[]> = {
 }
 
 export default function RiskControls({ risk, onChange, plan, disabled }: RiskControlsProps) {
-  const assets = ASSETS_BY_PLAN[plan]
+  // Guard against noUncheckedIndexedAccess: ASSETS_BY_PLAN always has all
+  // PlanTier keys, but TypeScript can't prove that at compile time.
+  const assets = ASSETS_BY_PLAN[plan] ?? ['Volatility 100 (1S) Index']
   const isElite = plan === 'elite'
   const isPaid = plan !== 'starter'
 
